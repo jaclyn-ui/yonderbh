@@ -1,6 +1,8 @@
 ---
 import { getSettings } from '../lib/data';
 const s = await getSettings();
+const path = Astro.url.pathname;
+const isActive = (href: string) => href !== '/' && path.startsWith(href);
 
 const nav = [
   { label: 'About', href: '/about/', children: [
@@ -35,59 +37,161 @@ const nav = [
   { label: 'Contact', href: '/contact/' },
 ];
 ---
-<header class="site-header">
-  <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+<header class="site-header" id="site-header">
+  <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-hidden="true" />
   <div class="container bar">
     <a href="/" class="logo" aria-label="Yonder Behavioral Health home">
       <img src="/images/brand/yonder-logo.webp" alt="Yonder Behavioral Health" width="373" height="331" />
     </a>
-    <label for="nav-toggle" class="hamburger" aria-label="Open menu">☰</label>
+    <label for="nav-toggle" class="hamburger" aria-label="Open menu"><span></span><span></span><span></span></label>
+    <label for="nav-toggle" class="scrim" aria-hidden="true"></label>
     <nav aria-label="Primary">
-      <ul>
+      <div class="drawer-head">
+        <span>Menu</span>
+        <label for="nav-toggle" class="close" aria-label="Close menu">&times;</label>
+      </div>
+      <ul class="menu">
         {nav.map((item) => (
-          <li class:list={[{ 'has-children': item.children }]}>
-            <a href={item.href}>{item.label}</a>
+          <li class:list={[{ 'has-children': item.children, active: isActive(item.href) }]}>
+            <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+              {item.label}
+              {item.children && (
+                <svg class="caret" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5 5 6.5 8 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              )}
+            </a>
             {item.children && (
-              <ul class="dropdown">
-                {item.children.map((c) => (
-                  <li><a href={c.href}>{c.label}</a></li>
-                ))}
-              </ul>
+              <div class:list={['dropdown', { wide: item.children.length > 5 }]}>
+                <ul>
+                  {item.children.map((c) => (
+                    <li><a href={c.href} class:list={[{ current: path === c.href }]}>{c.label}</a></li>
+                  ))}
+                </ul>
+              </div>
             )}
           </li>
         ))}
       </ul>
+      <a class="btn btn-secondary drawer-call" href={`tel:${s.phoneTel}`}>Call {s.phone}</a>
     </nav>
-    <a class="btn btn-secondary call" href={`tel:${s.phoneTel}`}>Call {s.phone}</a>
+    <a class="btn btn-secondary call" href={`tel:${s.phoneTel}`}>
+      <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+      Call {s.phone}
+    </a>
   </div>
 </header>
+<script>
+  const h = document.getElementById('site-header');
+  const onScroll = () => h?.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+</script>
 <style>
-  .site-header { border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 50; }
-  .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 10px 20px; }
+  .site-header {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(255,255,255,0.92); backdrop-filter: saturate(160%) blur(10px); -webkit-backdrop-filter: saturate(160%) blur(10px);
+    border-bottom: 1px solid var(--line);
+    transition: box-shadow .25s ease, background .25s ease;
+  }
+  .site-header::before { content: ""; display: block; height: 4px; background: linear-gradient(90deg, var(--brand-strong), var(--brand)); }
+  .site-header.scrolled { box-shadow: 0 8px 24px rgba(15,48,99,0.10); background: rgba(255,255,255,0.97); }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 8px 20px; }
   .logo { display: block; flex-shrink: 0; }
-  .logo img { display: block; height: 76px; width: auto; }
+  .logo img { display: block; height: 76px; width: auto; transition: transform .2s ease; }
+  .logo:hover img { transform: scale(1.03); }
   @media (max-width: 600px) { .logo img { height: 58px; } }
-  nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
-  nav > ul > li { position: relative; }
-  nav > ul > li > a { text-decoration: none; color: var(--text); font-weight: 600; font-size: 14px; }
-  nav .dropdown { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid var(--line);
-    border-radius: 10px; padding: 8px; min-width: 240px; box-shadow: 0 12px 30px rgba(15,48,99,0.12); flex-direction: column; gap: 0; }
-  nav li.has-children:hover .dropdown, nav li.has-children:focus-within .dropdown { display: flex; }
-  nav .dropdown a { display: block; padding: 8px 10px; font-size: 13px; font-weight: 500; border-radius: 6px; white-space: nowrap; }
-  nav .dropdown a:hover { background: var(--light); }
-  .call { white-space: nowrap; }
-  .nav-toggle { display: none; }
-  .hamburger { display: none; font-size: 24px; cursor: pointer; color: var(--brand-strong); }
+
+  .menu { list-style: none; display: flex; gap: 4px; margin: 0; padding: 0; }
+  .menu > li { position: relative; }
+  .menu > li > a {
+    position: relative; display: flex; align-items: center; gap: 6px;
+    padding: 10px 14px; border-radius: 999px;
+    text-decoration: none; color: var(--text); font-weight: 600; font-size: 14.5px;
+    transition: color .2s ease, background .2s ease;
+  }
+  .menu > li > a::after {
+    content: ""; position: absolute; left: 14px; right: 14px; bottom: 4px; height: 2px; border-radius: 2px;
+    background: var(--brand); transform: scaleX(0); transform-origin: left; transition: transform .25s ease;
+  }
+  .menu > li:hover > a, .menu > li:focus-within > a { color: var(--brand-strong); background: var(--light); }
+  .menu > li.active > a { color: var(--brand-strong); }
+  .menu > li.active > a::after { transform: scaleX(1); }
+  .caret { transition: transform .25s ease; opacity: .7; }
+  .menu > li:hover .caret, .menu > li:focus-within .caret { transform: rotate(180deg); }
+
+  .dropdown {
+    position: absolute; top: 100%; left: 50%; padding-top: 12px;
+    opacity: 0; visibility: hidden; transform: translate(-50%, 8px);
+    transition: opacity .2s ease, transform .2s ease, visibility .2s;
+  }
+  .dropdown > ul {
+    list-style: none; margin: 0; padding: 10px; min-width: 250px;
+    background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--brand);
+    border-radius: 14px; box-shadow: 0 18px 40px rgba(15,48,99,0.16);
+  }
+  .dropdown.wide > ul { display: grid; grid-template-columns: repeat(2, minmax(200px, 1fr)); column-gap: 6px; min-width: 460px; }
+  .dropdown::before {
+    content: ""; position: absolute; top: 6px; left: 50%; width: 12px; height: 12px; background: var(--brand);
+    transform: translateX(-50%) rotate(45deg); border-radius: 2px;
+  }
+  .has-children:hover .dropdown, .has-children:focus-within .dropdown { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+  .dropdown a {
+    position: relative; display: block; padding: 9px 12px 9px 22px; border-radius: 8px;
+    font-size: 14px; font-weight: 500; color: var(--text); text-decoration: none; white-space: nowrap;
+    transition: background .15s ease, color .15s ease, padding .15s ease;
+  }
+  .dropdown a::before {
+    content: ""; position: absolute; left: 10px; top: 50%; width: 5px; height: 5px; border-radius: 50%;
+    background: var(--line); transform: translateY(-50%); transition: background .15s ease;
+  }
+  .dropdown a:hover, .dropdown a.current { background: var(--light); color: var(--brand-strong); padding-left: 26px; }
+  .dropdown a:hover::before, .dropdown a.current::before { background: var(--brand); }
+
+  .call { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; box-shadow: 0 6px 16px rgba(27,79,156,0.25); transition: transform .2s ease, box-shadow .2s ease; }
+  .call:hover { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(27,79,156,0.32); }
+
+  .nav-toggle, .hamburger, .scrim, .drawer-head, .drawer-call { display: none; }
+
+  @media (max-width: 1100px) and (min-width: 981px) {
+    .menu > li > a { padding: 10px 10px; font-size: 14px; }
+    .menu > li > a::after { left: 10px; right: 10px; }
+  }
   @media (max-width: 980px) {
-    .hamburger { display: block; }
-    nav {
-      display: none; position: fixed; inset: 0 0 0 auto; width: 280px; background: #fff;
-      box-shadow: -8px 0 30px rgba(0,0,0,0.15); padding: 80px 20px 20px; overflow-y: auto; z-index: 60;
+    .site-header { backdrop-filter: none; -webkit-backdrop-filter: none; background: #fff; }
+    .hamburger {
+      display: inline-flex; flex-direction: column; justify-content: center; gap: 5px;
+      width: 44px; height: 44px; padding: 0 11px; border-radius: 12px; cursor: pointer; background: var(--light);
     }
-    nav ul { flex-direction: column; gap: 4px; }
-    nav .dropdown { display: block; position: static; border: none; box-shadow: none; padding: 0 0 0 14px; }
-    nav li.has-children:hover .dropdown, nav li.has-children:focus-within .dropdown { display: block; }
-    .nav-toggle:checked ~ .container nav { display: block; }
-    .bar { justify-content: space-between; }
+    .hamburger span { display: block; height: 2px; border-radius: 2px; background: var(--brand-strong); }
+    .hamburger span:nth-child(2) { width: 70%; }
+    nav {
+      position: fixed; inset: 0 0 0 auto; width: min(320px, 86vw); background: #fff; z-index: 60;
+      box-shadow: -12px 0 40px rgba(0,0,0,0.18); padding: 0 18px 24px; overflow-y: auto;
+      transform: translateX(105%); transition: transform .3s ease;
+    }
+    .scrim { display: block; position: fixed; inset: 0; background: rgba(15,48,99,0.35); opacity: 0; pointer-events: none; transition: opacity .3s ease; z-index: 55; }
+    .nav-toggle:checked ~ .container nav { transform: translateX(0); }
+    .nav-toggle:checked ~ .container .scrim { opacity: 1; pointer-events: auto; }
+    .drawer-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 2px 14px; margin-bottom: 8px; border-bottom: 1px solid var(--line);
+      font-family: var(--font-display); font-weight: 700; color: var(--brand-strong);
+    }
+    .close { font-size: 30px; line-height: 1; cursor: pointer; color: var(--muted); padding: 0 6px; }
+    .menu { flex-direction: column; gap: 2px; }
+    .menu > li > a { border-radius: 10px; font-size: 16px; padding: 12px; }
+    .menu > li > a::after { display: none; }
+    .menu > li.active > a { background: var(--light); }
+    .caret { display: none; }
+    .dropdown, .has-children:hover .dropdown, .has-children:focus-within .dropdown {
+      position: static; opacity: 1; visibility: visible; transform: none; padding: 0 0 6px;
+    }
+    .dropdown::before { display: none; }
+    .dropdown > ul, .dropdown.wide > ul {
+      display: block; min-width: 0; border: none; border-left: 2px solid var(--line); border-radius: 0;
+      box-shadow: none; padding: 0 0 0 8px; margin-left: 14px;
+    }
+    .dropdown a { font-size: 15px; white-space: normal; }
+    .drawer-call { display: flex; justify-content: center; margin-top: 18px; }
+    .call { padding-left: 16px; padding-right: 16px; font-size: 14px; }
   }
 </style>
