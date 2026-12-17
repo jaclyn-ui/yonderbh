@@ -30,9 +30,7 @@ const programs = defineCollection({
   }),
 });
 
-// Full staff bios for /about/our-team/. Photos are confirmed to exist in the
-// client's Drive but aren't uploaded here yet — `photo` stays unset until a
-// real file lands in public/images/team/.
+// Full staff bios for /about/our-team/. Headshots live in public/images/team/ (WebP).
 const staff = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/staff' }),
   schema: z.object({

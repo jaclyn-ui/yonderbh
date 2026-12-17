@@ -46,9 +46,7 @@ stops if something is wrong.
   Needs its own content pass once a direction is picked.
 - **Privacy Policy** — referenced in an old page-export spreadsheet but no
   source doc was found. Needs fresh copy reviewed by counsel.
-- **Staff photos** — the real headshots exist in Drive (`Staff bios & pics`)
-  but aren't uploaded here yet; `/about/our-team/` renders labeled
-  placeholders until `public/images/team/*` is filled in via Keystatic.
+- **Staff photos** — done: WebP headshots in `public/images/team/`.
 - **Benzo, Cocaine, Opioid Re-opt** — newer content found in Drive but not
   part of the original live site's URL structure. Not built yet.
 

@@ -21,6 +21,9 @@ const rendered = await Promise.all(staff.map(async (person) => ({ person, Conten
       <div class="team-grid">
         {rendered.map(({ person, Content }) => (
           <div class="team-card">
+            {person.data.photo && (
+              <img class="headshot" src={person.data.photo} alt={person.data.photoAlt} width="500" height="500" loading="lazy" decoding="async" />
+            )}
             <h2>{person.data.name}</h2>
             <p class="role">{person.data.role}</p>
             <div class="bio"><Content /></div>
@@ -41,6 +44,7 @@ const rendered = await Promise.all(staff.map(async (person) => ({ person, Conten
 <style>
   .team-grid { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
   .team-card { background: var(--light); border-radius: var(--radius-l); padding: 28px; }
+  .headshot { display: block; width: 160px; height: 160px; border-radius: 50%; object-fit: cover; margin-bottom: 20px; }
   .role { color: var(--brand); font-weight: 600; margin-bottom: 1em; }
   .bio :global(p:last-child) { margin-bottom: 0; }
 </style>
