@@ -7,20 +7,20 @@ import { getSettings } from '../lib/data';
 const s = await getSettings();
 
 const therapies = [
-  { t: 'Cognitive Behavioral Therapy (CBT)', d: 'Identify unhelpful thought patterns and replace them with healthier ways of thinking and responding.', href: '/therapies/cbt/' },
-  { t: 'Dialectical Behavior Therapy (DBT)', d: 'Practical skills for managing intense emotions, coping with stress, and improving relationships.', href: '/therapies/dbt/' },
-  { t: 'Family Therapy', d: 'Rebuild trust, improve communication, and create a stronger support system for long-term recovery.', href: '/therapies/family-therapy/' },
-  { t: 'Holistic Therapy', d: 'Whole-person care that may include wellness practices, mindfulness, movement, and restorative approaches.', href: '/therapies/holistic-therapy/' },
-  { t: 'Motivational Interviewing (MI)', d: 'Strengthen your own reasons for change and build confidence in the recovery process.', href: '/therapies/motivational-interviewing/' },
-  { t: 'Medication-Assisted Treatment (MAT)', d: 'FDA-approved medications with counseling and clinical support to reduce cravings.', href: '/therapies/medication-assisted-treatment/' },
+  { t: 'Cognitive Behavioral Therapy (CBT)', tag: 'Thought Patterns', d: 'Identify unhelpful thought patterns and replace them with healthier ways of thinking and responding.', href: '/therapies/cbt/' },
+  { t: 'Dialectical Behavior Therapy (DBT)', tag: 'Emotional Regulation', d: 'Practical skills for managing intense emotions, coping with stress, and improving relationships.', href: '/therapies/dbt/' },
+  { t: 'Family Therapy', tag: 'Trust & Communication', d: 'Rebuild trust, improve communication, and create a stronger support system for long-term recovery.', href: '/therapies/family-therapy/' },
+  { t: 'Holistic Therapy', tag: 'Mind-Body Wellness', d: 'Whole-person care that may include wellness practices, mindfulness, movement, and restorative approaches.', href: '/therapies/holistic-therapy/' },
+  { t: 'Motivational Interviewing (MI)', tag: 'Motivation & Readiness', d: 'Strengthen your own reasons for change and build confidence in the recovery process.', href: '/therapies/motivational-interviewing/' },
+  { t: 'Medication-Assisted Treatment (MAT)', tag: 'Craving Reduction', d: 'FDA-approved medications with counseling and clinical support to reduce cravings.', href: '/therapies/medication-assisted-treatment/' },
 ];
 const conditions = [
-  { t: 'Alcohol', d: 'Alcohol can slowly begin to affect your health, relationships, and daily life.', href: '/treatment/alcohol/' },
-  { t: 'Fentanyl', d: 'An especially powerful opioid that can cause dependence and overdose risks to rise quickly.', href: '/treatment/fentanyl/' },
-  { t: 'Heroin', d: 'A painful cycle of cravings, withdrawal, and instability that is hard to break alone.', href: '/treatment/heroin/' },
-  { t: 'Meth', d: 'Takes a serious toll on your mind, body, and sense of stability.', href: '/treatment/meth/' },
-  { t: 'Prescription Drugs', d: 'Misuse can begin in many ways but can still lead to dependence and distress.', href: '/treatment/prescription-drugs/' },
-  { t: 'Opioids', d: 'Can affect every part of your life and often calls for structured, ongoing support.', href: '/treatment/opioid/' },
+  { t: 'Alcohol', tag: 'Depressant', d: 'Alcohol can slowly begin to affect your health, relationships, and daily life.', href: '/treatment/alcohol/' },
+  { t: 'Fentanyl', tag: 'Opioid', d: 'An especially powerful opioid that can cause dependence and overdose risks to rise quickly.', href: '/treatment/fentanyl/' },
+  { t: 'Heroin', tag: 'Opioid', d: 'A painful cycle of cravings, withdrawal, and instability that is hard to break alone.', href: '/treatment/heroin/' },
+  { t: 'Meth', tag: 'Stimulant', d: 'Takes a serious toll on your mind, body, and sense of stability.', href: '/treatment/meth/' },
+  { t: 'Prescription Drugs', tag: 'Varies by Drug', d: 'Misuse can begin in many ways but can still lead to dependence and distress.', href: '/treatment/prescription-drugs/' },
+  { t: 'Opioids', tag: 'Opioid', d: 'Can affect every part of your life and often calls for structured, ongoing support.', href: '/treatment/opioid/' },
 ];
 const pathway = [
   { title: 'Initial Consultation', text: 'A conversation about your substance use, mental health needs, and the support that will help you move forward.' },
@@ -62,6 +62,7 @@ const faqs = [
       <div class="card-grid">
         {therapies.map((x) => (
           <div class="card">
+            <span class="card-tag">{x.tag}</span>
             <h3>{x.t}</h3>
             <p>{x.d}</p>
             <a class="btn btn-secondary" href={x.href}>Learn more</a>
@@ -85,6 +86,7 @@ const faqs = [
       <div class="card-grid">
         {conditions.map((x) => (
           <div class="card">
+            <span class="card-tag">{x.tag}</span>
             <h3>{x.t}</h3>
             <p>{x.d}</p>
             <a class="btn btn-secondary" href={x.href}>Learn more</a>
