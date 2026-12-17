@@ -10,7 +10,7 @@ import keystatic from '@keystatic/astro';
 const isDev = process.argv.includes('dev');
 
 export default defineConfig({
-  site: 'https://yonderbh.com',
+  site: 'https://www.yonderbh.com',
   // Same URL style as the original WordPress site (trailing slash), so no links break.
   // The Keystatic editor needs 'ignore' to work on your laptop.
   trailingSlash: isDev ? 'ignore' : 'always',
