@@ -1,0 +1,14 @@
+{
+  // Cloudflare settings for the Yonder Behavioral Health site.
+  // The site is plain static HTML built by Astro into ./dist, so this just
+  // serves those files — no Worker script, no Astro adapter needed.
+  "name": "yonderbh",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  // Lets Cloudflare build preview links for non-main branches (npx wrangler preview).
+  // Live deploys from main are unaffected.
+  "previews": {}
+}

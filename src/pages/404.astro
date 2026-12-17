@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { getSettings } from '../lib/data';
+const s = await getSettings();
+---
+<Base title="Page not found | Yonder Behavioral Health" description="This page doesn't exist." noindex={true}>
+  <section class="section bg-ink">
+    <div class="container center">
+      <h1>We can't find that page</h1>
+      <p class="subtitle">It may have moved. Try the homepage, or call us if you're looking for help.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/">Go to Homepage</a>
+        <a class="btn btn-ghost" href={`tel:${s.phoneTel}`}>Call {s.phone}</a>
+      </div>
+    </div>
+  </section>
+</Base>
