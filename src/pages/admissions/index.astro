@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import Steps from '../../components/Steps.astro';
+import Faq from '../../components/Faq.astro';
+import MapEmbed from '../../components/MapEmbed.astro';
+import { getSettings } from '../../lib/data';
+const s = await getSettings();
+
+const pillars = [
+  { t: 'Individualized Care', d: 'Your treatment plan is built around your needs, not a one-size-fits-all model.' },
+  { t: 'Comprehensive Support', d: 'Addresses substance use disorders while supporting co-occurring mental health concerns. We work with Medicaid and many major private insurance plans.' },
+  { t: 'Licensed, Structured Care', d: 'A state-licensed facility providing treatment built for safety and accountability.' },
+  { t: 'Experienced Clinical Team', d: 'Supported by professionals with real experience in addiction and behavioral health.' },
+];
+const steps = [
+  { title: 'Your First Call', text: 'An initial consultation by phone or in-person assessment to begin learning about your situation.' },
+  { title: 'Assessment & Level of Care', text: 'A closer look at your needs to determine the most appropriate level of residential care.' },
+  { title: 'Insurance & Payment Review', text: 'Help with insurance verification, benefits review, and payment discussions.' },
+  { title: 'Personalized Treatment Planning', text: 'An individualized plan including residential treatment, therapies, and aftercare.' },
+];
+const ready = ['Basic personal and contact information', 'Insurance information (card and policy details)', 'Substance use, mental health, and medical history'];
+const faqs = [
+  { question: 'How does the admissions process at Yonder Behavioral Health get started?', answer: 'It usually starts with a phone call and an initial assessment covering your substance use history, mental health needs, and medical background.' },
+  { question: 'How long does admissions take at Yonder BH in Berea, KY?', answer: 'It can vary depending on your assessment, insurance verification, and current availability, but the process is designed to move as smoothly as possible.' },
+  { question: 'Does Yonder accept insurance for treatment?', answer: 'Yes — Medicaid, Medicare, many employer-sponsored and private insurance plans, and self-pay options.' },
+  { question: 'Can family members be involved in the admissions process?', answer: 'In many cases, yes. Yonder encourages healthy family involvement when appropriate, including education, communication, and family therapy support.' },
+];
+---
+<Base title="Admissions | Yonder Behavioral Health"
+      description="Learn what to expect from the admissions process at Yonder Behavioral Health in Berea, Kentucky.">
+  <section class="section page-hero bg-ink">
+    <div class="container center">
+      <h1>Understanding Admissions at Yonder Behavioral Health</h1>
+      <p class="subtitle">For many people, the hardest part is not treatment itself — it's making the call and not knowing what happens next. We make admissions clear and supportive.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href={`tel:${s.phoneTel}`}>Call Today {s.phone}</a>
+        <a class="btn btn-ghost" href="/admissions/insurance/">Verify Insurance</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container center" style="max-width:780px; margin:0 auto 32px;">
+      <p>Yonder is a state-licensed behavioral health provider that accepts Medicaid and many major insurance plans, offering residential care for substance use disorders with support for co-occurring mental health concerns.</p>
+    </div>
+    <div class="container">
+      <h2 class="center">Why People Choose Yonder Behavioral Health for Admissions Support</h2>
+      <div class="card-grid">
+        {pillars.map((p) => (
+          <div class="card"><h3>{p.t}</h3><p>{p.d}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light">
+    <div class="container">
+      <h2 class="center">What to Expect During the Admissions Process</h2>
+      <Steps items={steps} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="center">What You May Need to Have Ready</h2>
+      <ul class="icon-list" style="max-width:560px; margin:0 auto;">
+        {ready.map((r) => <li>{r}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-ink">
+    <div class="container center">
+      <h2>Start the Admissions Process Today</h2>
+      <p class="subtitle">You do not have to have every answer before you reach out. You just need a place to start.</p>
+      <a class="btn btn-primary" href={`tel:${s.phoneTel}`}>Call Today {s.phone}</a>
+    </div>
+  </section>
+
+  <MapEmbed />
+  <Faq items={faqs} title="Frequently Asked Questions About Admissions" />
+</Base>

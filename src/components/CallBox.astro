@@ -1,0 +1,24 @@
+---
+import Icon from './Icon.astro';
+import { getSettings } from '../lib/data';
+interface Props { title?: string; text?: string }
+const { title = 'Talk to someone who gets it', text } = Astro.props;
+const s = await getSettings();
+---
+<aside class="callbox">
+  <div>
+    <p class="cb-title">{title}</p>
+    {text && <p class="cb-text">{text}</p>}
+  </div>
+  <a class="btn btn-primary" href={`tel:${s.phoneTel}`}><Icon name="phone" />{s.phone}</a>
+</aside>
+<style>
+  .callbox {
+    margin: 2.5rem 0; padding: 1.5rem 1.75rem; border-radius: var(--radius-l);
+    background: linear-gradient(160deg, var(--brand-strong), var(--ink)); color: #fff;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem;
+  }
+  .callbox > div { flex: 1 1 18rem; }
+  .cb-title { font-family: var(--font-display); font-size: var(--step-2); font-weight: 600; line-height: 1.15; margin-bottom: 0.4rem; color: #fff; }
+  .cb-text { margin: 0; color: rgba(255,255,255,0.85); }
+</style>

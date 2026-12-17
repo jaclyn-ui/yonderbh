@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import MapEmbed from '../../components/MapEmbed.astro';
+import { getSettings } from '../../lib/data';
+const s = await getSettings();
+
+const bring = [
+  'Identification and important paperwork (photo ID, insurance card, prescription info)',
+  'Comfortable, everyday clothing',
+  'Personal care items (toothbrush, soap, shampoo — check program guidelines)',
+  'Approved medications (call admissions first)',
+  'Comfort and personal items (notebook, reading material)',
+];
+const dontBring = [
+  'Prohibited substances (alcohol, illicit drugs)', 'Weapons or sharp objects',
+  'Valuables (jewelry, large cash, high-value items)', 'Electronics (phones, tablets, laptops) unless specified by staff',
+  'Outside food and drink',
+];
+const faqs = [
+  { question: 'Can I bring my phone to rehab?', answer: 'Most likely not — unless expressly allowed, most electronic devices that could prove distracting are to be left behind.' },
+  { question: 'What kind of clothes should I pack for residential treatment?', answer: 'Simple, comfortable everyday clothes that make it easier to focus on treatment. A smaller bag with practical items is usually better than bringing too much.' },
+  { question: 'What if I am not sure whether an item is allowed?', answer: 'Call admissions and ask — this is the best way to avoid surprises.' },
+];
+---
+<Base title="What to Bring to Rehab | Yonder Behavioral Health"
+      description="A packing guide for residential treatment at Yonder Behavioral Health in Berea, Kentucky — what to bring and what to leave at home.">
+  <section class="section page-hero bg-ink">
+    <div class="container center">
+      <span class="eyebrow">Admissions</span>
+      <h1>What to Bring to Rehab at Yonder Behavioral Health</h1>
+      <p class="subtitle">You want to bring what you need to feel comfortable, prepared, and ready to focus on treatment, without overpacking or bringing things that aren't allowed.</p>
+      <a class="btn btn-primary" href={`tel:${s.phoneTel}`}>Call Today {s.phone}</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="card-grid" style="grid-template-columns: 1fr 1fr;">
+        <div class="card" style="text-align:left;">
+          <h3>What to Bring</h3>
+          <ul class="icon-list">{bring.map((b) => <li>{b}</li>)}</ul>
+        </div>
+        <div class="card" style="text-align:left;">
+          <h3>What Not to Bring</h3>
+          <ul class="icon-list">{dontBring.map((d) => <li>{d}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light">
+    <div class="container center" style="max-width:720px; margin:0 auto;">
+      <h2>How to Make Packing Less Stressful</h2>
+      <p>You do not need to pack perfectly, just thoughtfully. Start with paperwork, medications, hygiene items, and comfortable clothing. Then add a few approved personal items. Skip anything expensive, questionable, or unnecessary, and contact admissions with questions about individual items if you are unsure.</p>
+    </div>
+  </section>
+
+  <MapEmbed />
+  <Faq items={faqs} title="Frequently Asked Questions About What to Bring to Rehab" />
+</Base>

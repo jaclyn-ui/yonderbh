@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+import { getSettings } from '../../lib/data';
+const s = await getSettings();
+const staff = (await getCollection('staff')).sort((a, b) => (a.data.order ?? 99) - (b.data.order ?? 99));
+const rendered = await Promise.all(staff.map(async (person) => ({ person, Content: (await render(person)).Content })));
+---
+<Base title="Meet the Yonder Behavioral Health Team | Berea, KY"
+      description="Meet the leadership team at Yonder Behavioral Health in Berea, Kentucky.">
+  <section class="section page-hero bg-ink">
+    <div class="container center">
+      <h1>Meet the Yonder Behavioral Health Team</h1>
+      <p class="subtitle">A compassionate, experienced leadership team dedicated to helping Kentucky families heal from addiction and co-occurring mental health conditions.</p>
+      <a class="btn btn-primary" href={`tel:${s.phoneTel}`}>Call Today {s.phone}</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="team-grid">
+        {rendered.map(({ person, Content }) => (
+          <div class="team-card">
+            <h2>{person.data.name}</h2>
+            <p class="role">{person.data.role}</p>
+            <div class="bio"><Content /></div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-ink">
+    <div class="container center">
+      <h2>Ready to Take the Next Step?</h2>
+      <p class="subtitle">Our team is here to help you or a loved one find hope, healing, and lasting recovery.</p>
+      <a class="btn btn-primary" href={`tel:${s.phoneTel}`}>Call Today {s.phone}</a>
+    </div>
+  </section>
+</Base>
+<style>
+  .team-grid { display: grid; gap: 32px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .team-card { background: var(--light); border-radius: var(--radius-l); padding: 28px; }
+  .role { color: var(--brand); font-weight: 600; margin-bottom: 1em; }
+  .bio :global(p:last-child) { margin-bottom: 0; }
+</style>

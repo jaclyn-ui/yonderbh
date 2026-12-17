@@ -1,0 +1,72 @@
+---
+import { getSettings } from '../lib/data';
+const s = await getSettings();
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container grid">
+    <div>
+      <div class="logo">YONDER<span>BEHAVIORAL HEALTH</span></div>
+      <p>{s.addressLine}</p>
+      <p><a href={`tel:${s.phoneTel}`}>{s.phone}</a></p>
+      <div class="socials">
+        {s.socials.map((soc: { name: string; url: string }) => (
+          <a href={soc.url} target="_blank" rel="noopener">{soc.name}</a>
+        ))}
+      </div>
+    </div>
+    <div>
+      <h4>Programs</h4>
+      <ul>
+        <li><a href="/programs/residential/">Residential Treatment</a></li>
+        <li><a href="/programs/aftercare-program/">Aftercare Program</a></li>
+        <li><a href="/admissions/">Admissions</a></li>
+        <li><a href="/admissions/insurance/">Insurance</a></li>
+        <li><a href="/admissions/what-to-bring-to-rehab/">What to Bring</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Treatment</h4>
+      <ul>
+        <li><a href="/treatment/alcohol/">Alcohol</a></li>
+        <li><a href="/treatment/opioid/">Opioid</a></li>
+        <li><a href="/treatment/fentanyl/">Fentanyl</a></li>
+        <li><a href="/treatment/heroin/">Heroin</a></li>
+        <li><a href="/treatment/meth/">Meth</a></li>
+        <li><a href="/treatment/prescription-drugs/">Prescription Drugs</a></li>
+        <li><a href="/treatment/dual-diagnosis/">Dual Diagnosis</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/about/our-team/">Our Team</a></li>
+        <li><a href="/about/careers/">Careers</a></li>
+        <li><a href="/therapies/">Specialized Therapies</a></li>
+        <li><a href="/contact/">Contact</a></li>
+        <li><a href="/patient-payment-portal/">Patient Payment Portal</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container bottom">
+    <span>&copy; {year} Yonder Behavioral Health. All rights reserved.</span>
+    <a href="/privacy-policy/">Privacy Policy</a>
+  </div>
+</footer>
+<style>
+  .site-footer { background: var(--ink); color: #cbd5e1; padding: 56px 0 22px; }
+  .grid { display: grid; gap: 32px; grid-template-columns: 1.4fr 1fr 1fr 1fr; }
+  .logo { font-family: var(--font-display); font-weight: 700; font-size: 20px; color: #fff; line-height: 1; }
+  .logo span { display: block; font-family: var(--font-body); font-weight: 600; font-size: 10px; letter-spacing: 2px; color: var(--brand); margin-top: 2px; }
+  .site-footer a { color: #cbd5e1; text-decoration: none; }
+  .site-footer a:hover { color: var(--brand); }
+  .socials { display: flex; gap: 14px; margin-top: 10px; }
+  h4 { color: #fff; font-size: 15px; margin-bottom: 14px; }
+  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; font-size: 14px; }
+  .bottom {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; font-size: 13px;
+    margin-top: 32px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.12);
+  }
+  @media (max-width: 780px) { .grid { grid-template-columns: 1fr 1fr; } }
+</style>

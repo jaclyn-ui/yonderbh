@@ -1,0 +1,64 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource/poppins/600.css';
+import '@fontsource/poppins/700.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { getSettings } from '../lib/data';
+
+interface Props {
+  title: string;
+  description: string;
+  schema?: object[];
+  noindex?: boolean;
+}
+const { title, description, schema = [], noindex = false } = Astro.props;
+const s = await getSettings();
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'MedicalClinic',
+  '@id': 'https://yonderbh.com/#organization',
+  name: 'Yonder Behavioral Health',
+  url: 'https://yonderbh.com/',
+  telephone: s.phoneTel,
+  medicalSpecialty: ['Psychiatric', 'PublicHealth'],
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: s.street,
+    addressLocality: s.city,
+    addressRegion: s.state,
+    postalCode: s.zip,
+    addressCountry: 'US',
+  },
+  sameAs: s.socials.map((x: { url: string }) => x.url),
+};
+const jsonLd = [org, ...schema];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {(noindex || s.hideFromSearch) && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Yonder Behavioral Health" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="theme-color" content="#0F3063" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main"><slot /></main>
+    <Footer />
+  </body>
+</html>

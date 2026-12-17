@@ -1,0 +1,84 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import MapEmbed from '../../components/MapEmbed.astro';
+import { getSettings } from '../../lib/data';
+const s = await getSettings();
+
+const signs = [
+  'Feel strong cravings or urges to use',
+  'Spend a lot of time thinking about, getting, using, or recovering from substances',
+  'Keep using even though it is hurting your health, relationships, work, or finances',
+  'Need to use more of a substance to feel the same effects',
+  'Feel sick, shaky, anxious, or unwell when you stop',
+  'Hide your use or feel defensive when others bring it up',
+  'Keep trying to cut back on your own, but cannot stay stopped',
+];
+const items = [
+  { t: 'Alcohol', d: 'One of the most common substances people struggle with. Over time, misuse can affect mood, judgment, sleep, memory, and physical health.', href: '/treatment/alcohol/' },
+  { t: 'Fentanyl', d: 'A powerful synthetic opioid that carries a very high risk of overdose, even in small amounts.', href: '/treatment/fentanyl/' },
+  { t: 'Heroin', d: 'An illegal opioid carrying serious risks, including overdose, infection, and physical dependence.', href: '/treatment/heroin/' },
+  { t: 'Meth', d: 'A highly addictive stimulant linked to anxiety, agitation, paranoia, and sleep loss.', href: '/treatment/meth/' },
+  { t: 'Prescription Drugs', d: 'Misuse can involve opioid painkillers, benzodiazepines, and stimulants, leading to dependence over time.', href: '/treatment/prescription-drugs/' },
+  { t: 'Opioids', d: 'Can change brain chemistry and create strong physical dependence, with serious overdose risk.', href: '/treatment/opioid/' },
+  { t: 'Dual Diagnosis', d: 'Integrated care for co-occurring substance use and mental health conditions like anxiety, depression, and trauma.', href: '/treatment/dual-diagnosis/' },
+  { t: 'Residential Treatment', d: 'Low-intensity (ASAM 3.1) and high-intensity (ASAM 3.5) residential addiction treatment, based on a clinical assessment of your personal treatment needs.', href: '/programs/residential/' },
+  { t: 'Aftercare Program', d: 'Helps you carry the progress you made in treatment into everyday life, with continued accountability and relapse prevention support.', href: '/programs/aftercare-program/' },
+];
+const faqs = [
+  { question: 'What is a substance use disorder?', answer: 'A medical condition where alcohol or drug use becomes hard to control and continues despite negative consequences.' },
+  { question: 'How do I know if I need addiction treatment?', answer: "If you're experiencing cravings, loss of control, withdrawal symptoms, repeated relapse, or ongoing problems caused by substance use, you don't have to wait until everything falls apart to ask for help." },
+  { question: 'Can addiction and mental health problems happen at the same time?', answer: 'Yes. This is often called dual diagnosis or co-occurring disorders, and treating both together can support stronger long-term recovery.' },
+  { question: 'Do I need detox before entering residential addiction treatment?', answer: 'Sometimes. Yonder BH does not provide detox on site, but some clients may enter residential treatment after detox and continue care with appropriate support, including MAT when clinically indicated.' },
+];
+---
+<Base title="Addiction Treatment in Berea, Kentucky | Yonder BH"
+      description="Residential addiction treatment, dual diagnosis care, and aftercare support at Yonder Behavioral Health in Berea, Kentucky.">
+  <section class="section page-hero bg-ink">
+    <div class="container center">
+      <h1>Treatment for Addiction in Berea, Kentucky</h1>
+      <p class="subtitle">Addiction can affect nearly every part of your life. Professional treatment can help you step out of that cycle.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href={`tel:${s.phoneTel}`}>Call Today {s.phone}</a>
+        <a class="btn btn-ghost" href="/admissions/insurance/">Verify Insurance</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container center" style="max-width:780px; margin:0 auto;">
+      <p>At Yonder Behavioral Health in Berea, treatment is designed for people living with substance use disorders, including those who also need support for co-occurring mental health concerns. Yonder offers residential addiction treatment, aftercare support, and dual diagnosis care, with medication-assisted treatment available for certain clients entering treatment after detox.</p>
+    </div>
+  </section>
+
+  <section class="section bg-light">
+    <div class="container">
+      <h2 class="center">When Substance Use Becomes a Problem</h2>
+      <ul class="icon-list" style="max-width:640px; margin:0 auto;">
+        {signs.map((sg) => <li>{sg}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="center">What We Treat at Yonder Behavioral Health</h2>
+      <div class="card-grid">
+        {items.map((i) => (
+          <div class="card"><h3>{i.t}</h3><p>{i.d}</p><a class="btn btn-secondary" href={i.href}>Learn more</a></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light">
+    <div class="container center" style="max-width:780px; margin:0 auto;">
+      <h2>Evidence-Based Therapies and Holistic Approaches</h2>
+      <p>Treatment may include DBT and CBT, individual therapy, group therapy, family therapy, and anger management, along with art therapy, yoga, meditation, and outdoor or experiential therapy. Medication-assisted treatment may be part of your plan if you come into residential care after detox and it is clinically appropriate.</p>
+      <a class="btn btn-secondary" href="/therapies/">Explore Specialized Therapies</a>
+    </div>
+  </section>
+
+  <MapEmbed />
+  <Faq items={faqs} title="Frequently Asked Questions About Addiction Treatment" />
+</Base>

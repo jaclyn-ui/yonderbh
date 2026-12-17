@@ -1,0 +1,96 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import MapEmbed from '../../components/MapEmbed.astro';
+import CallBox from '../../components/CallBox.astro';
+import { getSettings } from '../../lib/data';
+const s = await getSettings();
+
+const conditions = [
+  { t: 'Alcohol', href: '/treatment/alcohol/' },
+  { t: 'Meth', href: '/treatment/meth/' },
+  { t: 'Heroin', href: '/treatment/heroin/' },
+  { t: 'Fentanyl', href: '/treatment/fentanyl/' },
+  { t: 'Opioids', href: '/treatment/opioid/' },
+  { t: 'Prescription Drug Misuse', href: '/treatment/prescription-drugs/' },
+];
+const whoBenefits = [
+  'Struggling with severe substance use', 'Relapsed more than once', 'Strong cravings that are hard to manage alone',
+  'Unstable or unsupportive home environment', 'Co-occurring mental health symptoms',
+  'Stuck in the same cycle and need a real change in environment', 'Need more accountability, structure, and daily support',
+  'Family members worried about your safety or well-being',
+];
+const therapies = [
+  { t: 'CBT', d: 'Recognize unhelpful thought patterns and replace them with healthier ways of thinking.', href: '/therapies/cbt/' },
+  { t: 'DBT', d: 'Manage strong emotions, improve distress tolerance, and build better coping skills.', href: '/therapies/dbt/' },
+  { t: 'Family Therapy', d: 'Improve communication and rebuild trust with the people closest to you.', href: '/therapies/family-therapy/' },
+  { t: 'Holistic Therapy', d: 'Wellness-based approaches that support the mind, body, and spirit.', href: '/therapies/holistic-therapy/' },
+  { t: 'Motivational Interviewing', d: 'Explore your reasons for change and strengthen your commitment to recovery.', href: '/therapies/motivational-interviewing/' },
+  { t: 'MAT', d: 'Medication-assisted treatment can help reduce cravings when clinically appropriate.', href: '/therapies/medication-assisted-treatment/' },
+];
+const faqs = [
+  { question: 'What is residential addiction treatment at Yonder Behavioral Health?', answer: 'A live-in setting where recovery stays at the center of the day, offered at two levels of care, ASAM 3.1 and ASAM 3.5, for adults with substance use disorders, including co-occurring mental health concerns.' },
+  { question: 'What is the aftercare program, and why does it matter?', answer: 'Designed to help you stay supported after completing residential treatment, maintaining progress, strengthening coping skills, and staying accountable as you transition back into daily life.' },
+  { question: 'What are the ASAM Criteria?', answer: "Guidelines used in addiction treatment to determine the level of care that best fits a person's needs, reflected in Yonder's two residential treatment levels." },
+  { question: 'What insurance and payment options does Yonder Behavioral Health accept?', answer: 'Private health insurance, employer-sponsored insurance, Medicaid, Medicare, veterans insurance, and self-pay options.' },
+];
+---
+<Base title="Addiction Treatment Programs | Yonder Behavioral Health"
+      description="Residential addiction treatment programs at Yonder Behavioral Health in Berea, Kentucky — ASAM 3.1 and 3.5 levels of care, plus aftercare.">
+  <section class="section page-hero bg-ink">
+    <div class="container center">
+      <h1>Addiction Treatment Programs at Yonder Behavioral Health in Berea, Kentucky</h1>
+      <p class="subtitle">Residential addiction treatment built around safety, structure, and real support.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href={`tel:${s.phoneTel}`}>Call Today {s.phone}</a>
+        <a class="btn btn-ghost" href="/admissions/insurance/">Verify Insurance</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container center" style="max-width:780px; margin:0 auto;">
+      <h2>Residential Addiction Treatment Built Around ASAM 3.1 and ASAM 3.5</h2>
+      <p>ASAM guidelines help answer a very important question: how much support does this person need right now to stay safe and begin making progress? Some people may benefit from ASAM 3.1 low-intensity residential treatment, while others may need the more structured, around-the-clock support of ASAM 3.5 residential treatment.</p>
+      <a class="btn btn-secondary" href="/programs/residential/">Explore Residential Treatment</a>
+    </div>
+  </section>
+
+  <section class="section bg-light">
+    <div class="container">
+      <h2 class="center">What Addiction Treatment Programs in Berea Can Help With</h2>
+      <div class="card-grid">
+        {conditions.map((c) => (
+          <div class="card"><h3>{c.t}</h3><a class="btn btn-secondary" href={c.href}>Learn more</a></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="center">Who Can Benefit from Residential Addiction Treatment?</h2>
+      <ul class="icon-list" style="max-width:640px; margin:0 auto;">
+        {whoBenefits.map((w) => <li>{w}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-light">
+    <div class="container">
+      <h2 class="center">A Whole-Person Approach to Addiction Treatment</h2>
+      <div class="card-grid">
+        {therapies.map((t) => (
+          <div class="card"><h3>{t.t}</h3><p>{t.d}</p><a class="btn btn-secondary" href={t.href}>Learn more</a></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CallBox title="Why Aftercare Matters After Residential Treatment"
+           text="Aftercare can help you stay connected, maintain accountability, and keep building on the progress you made in treatment, bridging the gap between early recovery and long-term stability." />
+  <p class="center" style="margin: -1.5rem 0 2rem;"><a class="btn btn-secondary" href="/programs/aftercare-program/">Explore Aftercare</a></p>
+
+  <MapEmbed />
+  <Faq items={faqs} title="Frequently Asked Questions About Our Programs" />
+</Base>

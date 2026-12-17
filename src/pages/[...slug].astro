@@ -1,0 +1,28 @@
+---
+import { getCollection, render } from 'astro:content';
+import Program from '../layouts/Program.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('programs');
+  return entries.map((entry) => ({
+    params: { slug: entry.data.url.replace(/^\/|\/$/g, '') },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { seoTitle, metaDescription, h1, intro, clusterLabel, clusterHref, faqs, related } = entry.data;
+---
+<Program
+  seoTitle={seoTitle}
+  metaDescription={metaDescription}
+  h1={h1}
+  intro={intro}
+  clusterLabel={clusterLabel}
+  clusterHref={clusterHref}
+  faqs={faqs}
+  related={related}
+>
+  <Content />
+</Program>

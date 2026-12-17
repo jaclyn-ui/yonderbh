@@ -1,0 +1,82 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import MapEmbed from '../../components/MapEmbed.astro';
+import CallBox from '../../components/CallBox.astro';
+import { getSettings } from '../../lib/data';
+const s = await getSettings();
+
+const pillars = [
+  { t: 'Compassionate', d: 'You are treated like a person, not a problem, in a respectful, supportive space.' },
+  { t: 'Comprehensive', d: 'We look at the full picture of your life and health, not substance use alone.' },
+  { t: 'Personalized', d: 'Your treatment plan is built around your needs, goals, and progress.' },
+];
+const faqs = [
+  { question: 'What is Yonder Behavioral Health?', answer: 'A residential addiction treatment provider in Berea, Kentucky, helping adults with substance use disorders, including those who also need support for co-occurring mental health concerns.' },
+  { question: 'Where is Yonder Behavioral Health located?', answer: 'Berea, Kentucky — giving people in Berea and surrounding Kentucky communities access to structured residential treatment closer to home.' },
+  { question: 'What kind of treatment does Yonder Behavioral Health offer?', answer: 'Residential levels of care for substance use treatment (ASAM 3.1 and 3.5), providing structure, therapy, support, and individualized planning.' },
+  { question: 'Does Yonder Behavioral Health treat mental health conditions, too?', answer: 'Yes — primarily substance use disorders, but also co-occurring mental health concerns such as trauma, anxiety, depression, or other emotional challenges.' },
+  { question: 'What therapies are used at Yonder Behavioral Health?', answer: 'CBT, DBT, individual therapy, group therapy, family therapy, and medication-assisted treatment (MAT), plus holistic and experiential support.' },
+  { question: 'Does Yonder Behavioral Health involve families in treatment?', answer: 'Family involvement may help improve communication, rebuild trust, and create a stronger support system for long-term recovery.' },
+  { question: 'What happens when someone contacts Yonder Behavioral Health?', answer: 'The admissions team helps answer questions, discuss treatment needs, and guide you through assessment and next-step planning.' },
+];
+---
+<Base title="About Yonder Behavioral Health | Berea, Kentucky"
+      description="Yonder Behavioral Health provides residential addiction treatment for adults in Berea, Kentucky, with compassionate, comprehensive, personalized care.">
+  <section class="section page-hero bg-ink">
+    <div class="container center">
+      <h1>About Yonder Behavioral Health in Berea, Kentucky</h1>
+      <p class="subtitle">Recovery should begin with compassion and continue with care that is comprehensive, personalized, and rooted in real clinical support.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href={`tel:${s.phoneTel}`}>Call Today {s.phone}</a>
+        <a class="btn btn-ghost" href="/admissions/insurance/">Verify Insurance</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <p>Located in Berea, Kentucky, Yonder Behavioral Health provides residential addiction treatment for adults living with substance use disorders, including people who also need support for co-occurring mental health concerns. Our goal is to offer a safe, structured place where healing can begin and where each person is treated with dignity, respect, and hope.</p>
+      <h2>A Community Approach to Recovery</h2>
+      <p>Addiction does not affect just one part of a person's life — it can affect health, relationships, emotions, stability, and future. Our approach is built around whole-person care that combines evidence-based treatment with personalized support so each client receives care that reflects their actual needs, not a one-size-fits-all plan.</p>
+      <h2>What Yonder Behavioral Health Offers</h2>
+      <p>Structured residential treatment for substance use disorders, including support for dual diagnosis needs. Clients receive therapeutic support, daily structure, individualized care planning, and help building a stronger foundation for long-term healing.</p>
+    </div>
+  </section>
+
+  <section class="section bg-light">
+    <div class="container">
+      <h2 class="center">Compassionate, Comprehensive, and Personalized Care</h2>
+      <div class="card-grid">
+        {pillars.map((p) => (
+          <div class="card"><h3>{p.t}</h3><p>{p.d}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container prose">
+      <h2>Our Trauma-Informed and Evidence-Based Treatment Model</h2>
+      <p>Our clinical approach includes evidence-based therapies like cognitive behavioral therapy and dialectical behavior therapy, alongside holistic and experiential services such as art or music therapy, yoga, and mindfulness practices.</p>
+      <h2>Why People Choose Yonder Behavioral Health</h2>
+      <ul class="icon-list">
+        <li>Residential addiction treatment in Berea, Kentucky</li>
+        <li>Support for co-occurring mental health concerns</li>
+        <li>A trauma-informed, evidence-based approach</li>
+        <li>Personalized treatment planning</li>
+        <li>Holistic and experiential therapies</li>
+        <li>Family support and aftercare planning</li>
+        <li>A setting designed to feel structured, safe, and recovery-focused</li>
+      </ul>
+    </div>
+  </section>
+
+  <CallBox title="Do You Have More Questions About Yonder Behavioral Health?"
+           text="We offer residential addiction treatment with compassionate, comprehensive, and personalized support for substance use and co-occurring mental health challenges." />
+  <MapEmbed />
+  <Faq items={faqs} />
+</Base>
+<style>
+  .prose { max-width: 760px; margin: 0 auto; }
+</style>

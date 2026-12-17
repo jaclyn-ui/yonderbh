@@ -1,0 +1,14 @@
+---
+interface Props { tone?: 'note' | 'important'; title?: string }
+const { tone = 'note', title } = Astro.props;
+---
+<aside class:list={['callout', tone]}>
+  {title && <p class="callout-title">{title}</p>}
+  <slot />
+</aside>
+<style>
+  .callout { margin: 2rem 0; padding: 1.25rem 1.5rem; background: var(--light); border-left: 4px solid var(--brand); border-radius: 0 var(--radius-s) var(--radius-s) 0; }
+  .callout.important { background: #fff7ed; border-left-color: #c2410c; }
+  .callout-title { font-family: var(--font-display); font-size: var(--step-1); font-weight: 600; margin-bottom: 0.4rem; color: var(--brand-strong); }
+  .callout :global(p:last-child) { margin-bottom: 0; }
+</style>

@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import MapEmbed from '../../components/MapEmbed.astro';
+import { getSettings } from '../../lib/data';
+const s = await getSettings();
+---
+<Base title="Contact Yonder Behavioral Health | Berea, KY"
+      description="Contact Yonder Behavioral Health in Berea, Kentucky for residential addiction treatment admissions.">
+  <section class="section page-hero bg-ink">
+    <div class="container center">
+      <h1>Contact Yonder Behavioral Health</h1>
+      <p class="subtitle">{s.addressLine} — Call {s.phone} today!</p>
+      <a class="btn btn-primary" href={`tel:${s.phoneTel}`}>Call Today {s.phone}</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container center" style="max-width:640px; margin:0 auto;">
+      <h2>Get In Touch</h2>
+      <p>Yonder Behavioral Health offers high-intensity (ASAM 3.5) and low-intensity (ASAM 3.1) residential addiction treatment for substance use disorders and co-occurring mental health conditions to Kentucky residents.</p>
+      <ul class="icon-list" style="display:inline-grid; text-align:left;">
+        <li>{s.addressLine}</li>
+        <li><a href={`tel:${s.phoneTel}`}>{s.phone}</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <MapEmbed />
+</Base>

@@ -1,0 +1,21 @@
+phone: "(859) 295-6990"
+phoneTel: "+18592956990"
+street: "330 Hotel Court"
+city: "Berea"
+state: "KY"
+zip: "40403"
+townsServed:
+  - "Berea"
+  - "Richmond"
+  - "Lancaster"
+  - "Brodhead"
+  - "Mount Vernon"
+  - "Crab Orchard"
+socials:
+  - name: "Instagram"
+    url: "https://instagram.com/yonderbh"
+  - name: "Facebook"
+    url: "https://www.facebook.com/profile.php?id=61564414284600"
+  - name: "LinkedIn"
+    url: "https://www.linkedin.com/company/yonderbh"
+hideFromSearch: true

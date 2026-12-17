@@ -1,0 +1,92 @@
+---
+import { getSettings } from '../lib/data';
+const s = await getSettings();
+
+const nav = [
+  { label: 'About', href: '/about/', children: [
+    { label: 'Our Team', href: '/about/our-team/' },
+    { label: 'Careers', href: '/about/careers/' },
+  ]},
+  { label: 'Programs', href: '/programs/', children: [
+    { label: 'Residential Treatment', href: '/programs/residential/' },
+    { label: 'Aftercare Program', href: '/programs/aftercare-program/' },
+  ]},
+  { label: 'Treatment', href: '/treatment/', children: [
+    { label: 'Alcohol', href: '/treatment/alcohol/' },
+    { label: 'Fentanyl', href: '/treatment/fentanyl/' },
+    { label: 'Heroin', href: '/treatment/heroin/' },
+    { label: 'Meth', href: '/treatment/meth/' },
+    { label: 'Prescription Drugs', href: '/treatment/prescription-drugs/' },
+    { label: 'Opioid', href: '/treatment/opioid/' },
+    { label: 'Dual Diagnosis', href: '/treatment/dual-diagnosis/' },
+  ]},
+  { label: 'Specialized Therapies', href: '/therapies/', children: [
+    { label: 'CBT', href: '/therapies/cbt/' },
+    { label: 'DBT', href: '/therapies/dbt/' },
+    { label: 'Family Therapy', href: '/therapies/family-therapy/' },
+    { label: 'Holistic Therapy', href: '/therapies/holistic-therapy/' },
+    { label: 'Motivational Interviewing', href: '/therapies/motivational-interviewing/' },
+    { label: 'Medication-Assisted Treatment', href: '/therapies/medication-assisted-treatment/' },
+  ]},
+  { label: 'Admissions', href: '/admissions/', children: [
+    { label: 'Insurance', href: '/admissions/insurance/' },
+    { label: 'What to Bring', href: '/admissions/what-to-bring-to-rehab/' },
+  ]},
+  { label: 'Contact', href: '/contact/' },
+];
+---
+<header class="site-header">
+  <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+  <div class="container bar">
+    <a href="/" class="logo">
+      YONDER<span>BEHAVIORAL HEALTH</span>
+    </a>
+    <label for="nav-toggle" class="hamburger" aria-label="Open menu">☰</label>
+    <nav aria-label="Primary">
+      <ul>
+        {nav.map((item) => (
+          <li class:list={[{ 'has-children': item.children }]}>
+            <a href={item.href}>{item.label}</a>
+            {item.children && (
+              <ul class="dropdown">
+                {item.children.map((c) => (
+                  <li><a href={c.href}>{c.label}</a></li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <a class="btn btn-secondary call" href={`tel:${s.phoneTel}`}>Call {s.phone}</a>
+  </div>
+</header>
+<style>
+  .site-header { border-bottom: 1px solid var(--line); background: #fff; position: sticky; top: 0; z-index: 50; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 14px 20px; }
+  .logo { font-family: var(--font-display); font-weight: 700; font-size: 22px; color: var(--brand-strong); text-decoration: none; line-height: 1; }
+  .logo span { display: block; font-family: var(--font-body); font-weight: 600; font-size: 10px; letter-spacing: 2px; color: var(--brand); margin-top: 2px; }
+  nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+  nav > ul > li { position: relative; }
+  nav > ul > li > a { text-decoration: none; color: var(--text); font-weight: 600; font-size: 14px; }
+  nav .dropdown { display: none; position: absolute; top: 100%; left: 0; background: #fff; border: 1px solid var(--line);
+    border-radius: 10px; padding: 8px; min-width: 240px; box-shadow: 0 12px 30px rgba(15,48,99,0.12); flex-direction: column; gap: 0; }
+  nav li.has-children:hover .dropdown, nav li.has-children:focus-within .dropdown { display: flex; }
+  nav .dropdown a { display: block; padding: 8px 10px; font-size: 13px; font-weight: 500; border-radius: 6px; white-space: nowrap; }
+  nav .dropdown a:hover { background: var(--light); }
+  .call { white-space: nowrap; }
+  .nav-toggle { display: none; }
+  .hamburger { display: none; font-size: 24px; cursor: pointer; color: var(--brand-strong); }
+  @media (max-width: 980px) {
+    .hamburger { display: block; }
+    nav {
+      display: none; position: fixed; inset: 0 0 0 auto; width: 280px; background: #fff;
+      box-shadow: -8px 0 30px rgba(0,0,0,0.15); padding: 80px 20px 20px; overflow-y: auto; z-index: 60;
+    }
+    nav ul { flex-direction: column; gap: 4px; }
+    nav .dropdown { display: block; position: static; border: none; box-shadow: none; padding: 0 0 0 14px; }
+    nav li.has-children:hover .dropdown, nav li.has-children:focus-within .dropdown { display: block; }
+    .nav-toggle:checked ~ .container nav { display: block; }
+    .bar { justify-content: space-between; }
+  }
+</style>

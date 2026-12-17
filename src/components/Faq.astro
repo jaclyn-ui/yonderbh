@@ -1,0 +1,35 @@
+---
+interface Props { items: { question: string; answer: string }[]; title?: string }
+const { items = [], title = 'Frequently asked questions' } = Astro.props;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((i) => ({
+    '@type': 'Question',
+    name: i.question,
+    acceptedAnswer: { '@type': 'Answer', text: i.answer },
+  })),
+};
+---
+{items.length > 0 && (
+  <section class="section bg-light faq">
+    <div class="container">
+      <h2 class="center">{title}</h2>
+      <div class="faq-list">
+        {items.map((i, idx) => (
+          <details>
+            <summary>{i.question}</summary>
+            <p>{i.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </section>
+)}
+<style>
+  .faq-list { max-width: 820px; margin: 0 auto; display: grid; gap: 4px; }
+  details { border-bottom: 1px solid var(--line); padding: 16px 0; }
+  summary { font-family: var(--font-display); font-weight: 600; cursor: pointer; color: var(--brand-strong); }
+  details p { margin: 10px 0 0; color: var(--muted); }
+</style>

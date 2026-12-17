@@ -1,0 +1,114 @@
+---
+import Base from '../layouts/Base.astro';
+import Steps from '../components/Steps.astro';
+import Faq from '../components/Faq.astro';
+import MapEmbed from '../components/MapEmbed.astro';
+import { getSettings } from '../lib/data';
+const s = await getSettings();
+
+const therapies = [
+  { t: 'Cognitive Behavioral Therapy (CBT)', d: 'Identify unhelpful thought patterns and replace them with healthier ways of thinking and responding.', href: '/therapies/cbt/' },
+  { t: 'Dialectical Behavior Therapy (DBT)', d: 'Practical skills for managing intense emotions, coping with stress, and improving relationships.', href: '/therapies/dbt/' },
+  { t: 'Family Therapy', d: 'Rebuild trust, improve communication, and create a stronger support system for long-term recovery.', href: '/therapies/family-therapy/' },
+  { t: 'Holistic Therapy', d: 'Whole-person care that may include wellness practices, mindfulness, movement, and restorative approaches.', href: '/therapies/holistic-therapy/' },
+  { t: 'Motivational Interviewing (MI)', d: 'Strengthen your own reasons for change and build confidence in the recovery process.', href: '/therapies/motivational-interviewing/' },
+  { t: 'Medication-Assisted Treatment (MAT)', d: 'FDA-approved medications with counseling and clinical support to reduce cravings.', href: '/therapies/medication-assisted-treatment/' },
+];
+const conditions = [
+  { t: 'Alcohol', d: 'Alcohol can slowly begin to affect your health, relationships, and daily life.', href: '/treatment/alcohol/' },
+  { t: 'Fentanyl', d: 'An especially powerful opioid that can cause dependence and overdose risks to rise quickly.', href: '/treatment/fentanyl/' },
+  { t: 'Heroin', d: 'A painful cycle of cravings, withdrawal, and instability that is hard to break alone.', href: '/treatment/heroin/' },
+  { t: 'Meth', d: 'Takes a serious toll on your mind, body, and sense of stability.', href: '/treatment/meth/' },
+  { t: 'Prescription Drugs', d: 'Misuse can begin in many ways but can still lead to dependence and distress.', href: '/treatment/prescription-drugs/' },
+  { t: 'Opioids', d: 'Can affect every part of your life and often calls for structured, ongoing support.', href: '/treatment/opioid/' },
+];
+const pathway = [
+  { title: 'Initial Consultation', text: 'A conversation about your substance use, mental health needs, and the support that will help you move forward.' },
+  { title: 'Personalized Treatment Plan', text: 'Built around your unique needs, including dual diagnosis support when needed.' },
+  { title: 'Therapeutic Sessions', text: 'Individual, group, and evidence-based therapies for deeper healing and growth.' },
+  { title: 'Progress Review', text: 'We regularly review your progress and adjust care to fit your needs and goals.' },
+  { title: 'Ongoing Aftercare', text: 'Support to stay connected, build stability, and keep moving forward in recovery.' },
+];
+const faqs = [
+  { question: 'What is residential rehab for alcohol and drug addiction?', answer: 'Residential rehab is a structured level of care where you live on-site while receiving treatment for substance use and related challenges, giving you time away from everyday triggers to focus on healing.' },
+  { question: 'Who is a good fit for residential treatment?', answer: 'Residential treatment may be a good fit if alcohol or drug use has started to affect your health, relationships, safety, or ability to function day to day, or if you need more support than outpatient care can provide.' },
+  { question: 'Does residential rehab only treat addiction, or can it also help with mental health?', answer: 'Yonder BH is substance use disorder primary, but treatment can also support mental health through dual diagnosis care, addressing addiction alongside co-occurring emotional and mental health symptoms.' },
+  { question: 'What kinds of therapy are used in residential rehab?', answer: 'Services include CBT, DBT, individual therapy, family therapy, and holistic approaches, with medication-assisted treatment also available when clinically appropriate.' },
+  { question: 'Why choose residential rehab in Berea or a rural part of Kentucky?', answer: 'A quieter, more rural setting can create space to step back from daily stress and focus fully on recovery, while staying connected to treatment and support close to home in Kentucky.' },
+];
+---
+<Base title="Residential Addiction Treatment in Berea, Kentucky | Yonder BH"
+      description="Yonder Behavioral Health offers residential addiction treatment and dual diagnosis care in Berea, Kentucky, with evidence-based and holistic therapies.">
+  <section class="section page-hero bg-ink">
+    <div class="container center">
+      <span class="eyebrow">Residential Addiction Treatment in Berea, Kentucky</span>
+      <h1>Effective Drug &amp; Alcohol Rehab in Berea, Kentucky</h1>
+      <p class="subtitle">Our residential addiction treatment program and compassionate addiction specialists can help you or a loved one find the road to recovery.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href={`tel:${s.phoneTel}`}>Call Today {s.phone}</a>
+        <a class="btn btn-ghost" href="/admissions/insurance/">Verify Insurance</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container center" style="max-width:820px; margin:0 auto 48px;">
+      <span class="eyebrow">Why Yonder</span>
+      <h2>Residential Behavioral Health Services, Right Here in the Bluegrass State</h2>
+      <p>We offer residential rehab for substance use disorders and co-occurring mental health conditions. Whether you need our high-intensity residential program (ASAM 3.5) or low-intensity residential rehab (ASAM 3.1), Yonder Behavioral Health can provide the right level of support for your recovery needs.</p>
+    </div>
+    <div class="container">
+      <h2 class="center">Evidence-Based &amp; Holistic Therapies</h2>
+      <div class="card-grid">
+        {therapies.map((x) => (
+          <div class="card">
+            <h3>{x.t}</h3>
+            <p>{x.d}</p>
+            <a class="btn btn-secondary" href={x.href}>Learn more</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-cream">
+    <div class="container center" style="max-width:780px; margin:0 auto;">
+      <h2>Integrated Care for Co-Occurring Mental Health Issues</h2>
+      <p>Mental health issues often co-occur with drug and alcohol use. Our residential treatment program can address your substance use disorder and any co-occurring mental health conditions with integrated dual diagnosis treatment.</p>
+      <a class="btn btn-secondary" href="/treatment/dual-diagnosis/">Learn About Dual Diagnosis</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="center">Conditions We Treat in Berea and Surrounding Kentucky Communities</h2>
+      <div class="card-grid">
+        {conditions.map((x) => (
+          <div class="card">
+            <h3>{x.t}</h3>
+            <p>{x.d}</p>
+            <a class="btn btn-secondary" href={x.href}>Learn more</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light">
+    <div class="container">
+      <h2 class="center">Your Pathway to Healing</h2>
+      <Steps items={pathway} />
+    </div>
+  </section>
+
+  <section class="section bg-ink">
+    <div class="container center">
+      <h2>Are You Ready to Break the Cycle of Addiction?</h2>
+      <p class="subtitle">Our residential rehab in Berea, Kentucky, can help you or a loved one today. You don't have to wait until it all falls apart; you just have to be ready for things to change.</p>
+      <a class="btn btn-primary" href={`tel:${s.phoneTel}`}>Call Today {s.phone}</a>
+    </div>
+  </section>
+
+  <MapEmbed />
+  <Faq items={faqs} title="FAQs About Residential Rehab for Alcohol and Drug Addiction" />
+</Base>

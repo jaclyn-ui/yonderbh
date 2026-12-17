@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import MapEmbed from '../../components/MapEmbed.astro';
+
+const offers = [
+  'Competitive pay & benefits including health coverage, PTO, and retirement options',
+  'Professional development with ongoing training and growth opportunities',
+  'Purpose-driven work supporting individuals on their recovery journey',
+  'Inclusive culture that values diversity, respect, and collaboration',
+];
+const openPositions = ['Registered Nurses', 'Counselors / Therapists', 'LPN/LVN', 'Recovery Technicians', 'Dietary Staff'];
+const faqs = [
+  { question: 'What certifications or licenses do I need to work in behavioral health?', answer: 'Clinical positions often require Kentucky licensure or certification (LCSW, LPCC, LMFT, CADC, or nursing credentials); support roles may focus more on experience and a strong commitment to client care.' },
+  { question: "I live in Lexington. How far is the commute to Berea?", answer: 'About 40 to 45 minutes depending on where you\'re coming from and traffic conditions.' },
+  { question: 'Will I work with adults or children at Yonder Behavioral Health?', answer: 'Yonder focuses on residential treatment for adults with substance use disorders and co-occurring mental health conditions.' },
+];
+---
+<Base title="Careers at Yonder Behavioral Health | Berea, KY"
+      description="Join the Yonder Behavioral Health team in Berea, Kentucky. Open positions in nursing, counseling, and recovery support.">
+  <section class="section page-hero bg-ink">
+    <div class="container center">
+      <h1>Careers at Yonder Behavioral Health in Berea, KY</h1>
+      <p class="subtitle">A state-licensed Behavioral Health Services Organization (BHSO) and Alcohol and Other Drug Entity (AODE) facility focused on residential treatment.</p>
+      <a class="btn btn-primary" href="/about/">Learn More About Us</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="center">What We Offer</h2>
+      <ul class="icon-list" style="max-width:640px; margin:0 auto;">
+        {offers.map((o) => <li>{o}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section bg-light">
+    <div class="container center">
+      <h2>Open Positions</h2>
+      <div class="card-grid">
+        {openPositions.map((p) => <div class="card"><h3>{p}</h3></div>)}
+      </div>
+      <p style="margin-top:28px;">
+        <a class="btn btn-secondary" href="https://yonder.bamboohr.com/careers" target="_blank" rel="noopener">View on BambooHR</a>
+      </p>
+    </div>
+  </section>
+
+  <MapEmbed />
+  <Faq items={faqs} />
+</Base>

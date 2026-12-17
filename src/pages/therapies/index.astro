@@ -1,0 +1,67 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import MapEmbed from '../../components/MapEmbed.astro';
+import { getSettings } from '../../lib/data';
+const s = await getSettings();
+
+const therapies = [
+  { t: 'Cognitive Behavioral Therapy (CBT)', d: 'Notice unhealthy thought patterns and replace them with healthier behaviors and responses.', href: '/therapies/cbt/' },
+  { t: 'Dialectical Behavior Therapy (DBT)', d: 'Supports emotional regulation, distress tolerance, and healthier ways to manage strong feelings.', href: '/therapies/dbt/' },
+  { t: 'Family Therapy', d: 'Helps repair trust, improve communication, and strengthen support at home.', href: '/therapies/family-therapy/' },
+  { t: 'Holistic Therapy', d: 'Whole-person practices that may address stress, routine, physical wellness, and emotional balance.', href: '/therapies/holistic-therapy/' },
+  { t: 'Motivational Interviewing (MI)', d: 'Helps you explore your own reasons for change and build confidence in recovery.', href: '/therapies/motivational-interviewing/' },
+  { t: 'Medication-Assisted Treatment (MAT)', d: 'Approved medications, when appropriate, along with therapy and clinical support.', href: '/therapies/medication-assisted-treatment/' },
+];
+const benefits = [
+  'Better insight into what drives substance use', 'Healthier ways to handle cravings, stress, and triggers',
+  'Support for co-occurring mental health concerns', 'Stronger communication and relationship skills',
+  'Improved self-awareness and confidence', 'A clearer plan for long-term recovery',
+];
+const faqs = [
+  { question: 'What is meant by evidence-based therapies for addiction treatment?', answer: 'Treatment approaches backed by clinical research and real treatment outcomes, such as CBT, DBT, Motivational Interviewing, family therapy, and MAT when appropriate.' },
+  { question: 'How are holistic therapies different from evidence-based therapies?', answer: 'Holistic therapies support the whole person — stress, emotional balance, physical wellness, and daily routine — and work alongside clinical approaches.' },
+  { question: 'Will I receive just one type of therapy, or a mix of therapies?', answer: 'Most people benefit from a mix of therapies, since addiction can affect many parts of life.' },
+  { question: 'Can therapy help if I also struggle with anxiety, depression, or trauma?', answer: 'Yes — this is especially important in dual diagnosis treatment, where both issues need attention at the same time.' },
+  { question: 'How do I know which therapies are right for me?', answer: 'A treatment team can help assess your needs and recommend therapies that fit your situation.' },
+];
+---
+<Base title="Specialized Therapies for Addiction Treatment | Yonder BH"
+      description="Evidence-based and holistic therapies at Yonder Behavioral Health in Berea, Kentucky, including CBT, DBT, family therapy, and MAT.">
+  <section class="section page-hero bg-ink">
+    <div class="container center">
+      <h1>Specialized Therapies for Addiction Treatment in Berea, Kentucky</h1>
+      <p class="subtitle">Therapy gives you a place to understand what has been driving substance use, build healthier coping skills, and start making lasting changes.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href={`tel:${s.phoneTel}`}>Call Today {s.phone}</a>
+        <a class="btn btn-ghost" href="/admissions/insurance/">Verify Insurance</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container center" style="max-width:780px; margin:0 auto;">
+      <p>At Yonder Behavioral Health, therapy is part of a whole-person approach to recovery — supporting your mind, body, and daily life, not just helping you stop using drugs or alcohol.</p>
+    </div>
+    <div class="container">
+      <h2 class="center">Types of Therapy Offered at Yonder Behavioral Health</h2>
+      <div class="card-grid">
+        {therapies.map((t) => (
+          <div class="card"><h3>{t.t}</h3><p>{t.d}</p><a class="btn btn-secondary" href={t.href}>Learn more</a></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light">
+    <div class="container">
+      <h2 class="center">Benefits of Therapy for Addiction Recovery</h2>
+      <ul class="icon-list" style="max-width:640px; margin:0 auto;">
+        {benefits.map((b) => <li>{b}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <MapEmbed />
+  <Faq items={faqs} title="FAQ About the Various Therapies Used in Addiction Treatment" />
+</Base>

@@ -1,0 +1,5 @@
+# Internal links that point at pages not yet rebuilt in this repo.
+# npm run check skips these instead of flagging them as broken.
+# Remove a line once the real page exists.
+/blog/
+/privacy-policy/

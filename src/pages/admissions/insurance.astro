@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import Faq from '../../components/Faq.astro';
+import MapEmbed from '../../components/MapEmbed.astro';
+import { getSettings } from '../../lib/data';
+const s = await getSettings();
+
+const types = [
+  { t: 'Private Health Insurance', d: 'Many private plans help cover addiction treatment and therapy; coverage varies by plan.' },
+  { t: 'Employer-Sponsored Insurance', d: 'May include mental health and substance use benefits, plus EAP programs.' },
+  { t: 'Medicaid', d: 'We work with Kentucky Medicaid, and are ASAM 3.1 and 3.5 certified for residential treatment.' },
+  { t: 'Medicare', d: 'May help cover treatment for eligible adults, including some behavioral health services.' },
+  { t: 'Veterans Insurance', d: 'We accept TRICARE and VA Community Care Programs.' },
+  { t: 'Self-Pay Options', d: 'Flexible payment options for people without insurance, or who prefer not to use it.' },
+];
+const how = [
+  'Review your insurance details', 'Verify whether your plan may cover treatment', 'Explain deductibles, copays, and coinsurance',
+  'Check whether pre-authorization may be needed', 'Discuss self-pay options if necessary',
+];
+const faqs = [
+  { question: 'Does Yonder Behavioral Health accept Medicaid?', answer: 'Yes. We work with Kentucky Medicaid, along with private insurance, Medicare, veterans coverage, and self-pay options.' },
+  { question: 'What if I do not know what my insurance covers?', answer: "That's common — Yonder BH can help verify your benefits, explain coverage details, and review possible out-of-pocket costs before treatment begins." },
+  { question: 'Can I still get treatment if I do not have insurance?', answer: 'Possibly, yes. Yonder Behavioral Health offers self-pay options and flexible payment arrangements.' },
+];
+---
+<Base title="Insurance & Payment | Yonder Behavioral Health"
+      description="Learn what insurance Yonder Behavioral Health accepts and how insurance verification works in Berea, Kentucky.">
+  <section class="section page-hero bg-ink">
+    <div class="container center">
+      <h1>Understanding Insurance Coverage at Yonder Behavioral Health</h1>
+      <p class="subtitle">We help verify insurance benefits, explain coverage in plain language, and walk you through the financial side of admissions.</p>
+      <a class="btn btn-primary" href={`tel:${s.phoneTel}`}>Call Today {s.phone}</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container center" style="max-width:780px; margin:0 auto 32px;">
+      <p>Don't let cost concerns keep you from getting help. Our team can verify your insurance and walk you through your treatment options.</p>
+    </div>
+    <div class="container">
+      <h2 class="center">Insurance Types Yonder Behavioral Health Accepts</h2>
+      <div class="card-grid">
+        {types.map((t) => (
+          <div class="card"><h3>{t.t}</h3><p>{t.d}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-light">
+    <div class="container">
+      <h2 class="center">How Insurance Verification Works</h2>
+      <ul class="icon-list" style="max-width:560px; margin:0 auto;">
+        {how.map((h) => <li>{h}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <MapEmbed />
+  <Faq items={faqs} />
+</Base>
